@@ -1,176 +1,260 @@
-// let interview = [{name:'card-1'}];
-// let rejected = [];
-// let all = [];
-let interviewList = [];
-let rejectedList = [];
-let currentStatus = 'all'
+var jobs = [
 
+    {
+        id: 1,
+        company: "Mobile First Corp ",
+        position: "React Native Developer",
+        location: "Remote",
+        type: "Full-time",
+        salary: "$130,000 - $175,000",
+        description: "Build cross-platform mobile applications using React Native for global users.",
+        status: "all"
+    },
 
-let total = document.getElementById("total");
-let interview = document.getElementById("interview");
-let rejected = document.getElementById("rejected");
+    {
+        id: 2,
+        company: "WebFlow Agency",
+        position: "Web Designer & Developer",
+        location: "Los Angeles, CA",
+        type: "Part-time",
+        salary: "$80,000 - $120,000",
+        description: "Create modern web experiences for high-profile clients.",
+        status: "all"
+    },
 
-const allFilterBtn = document.getElementById('all-btn');
-const interviewFilterBtn = document.getElementById('interview-btn');
-const rejectedFilterBtn = document.getElementById('rejected-btn');
+    {
+        id: 3,
+        company: "DataViz Solutions",
+        position: "Data Visualization Specialist",
+        location: "Boston, MA",
+        type: "Full-time",
+        salary: "$125,000 - $165,000",
+        description: "Transform complex datasets into clear visual dashboards.",
+        status: "all"
+    },
 
+    {
+        id: 4,
+        company: "CloudFirst Inc",
+        position: "Backend Developer",
+        location: "Seattle, WA",
+        type: "Full-time",
+        salary: "$140,000 - $190,000",
+        description: "Maintain scalable backend systems using Python and AWS.",
+        status: "all"
+    },
 
-const INTERVIEW_BTN = document.getElementsByClassName('i-btn');
-const REJECTED_BTN = document.getElementsByClassName('r-btn');
-const TotalCount = document.getElementById('eight-count');
+    {
+        id: 5,
+        company: "Innovation Labs",
+        position: "UI/UX Engineer",
+        location: "Austin, TX",
+        type: "Full-time",
+        salary: "$110,000 - $150,000",
+        description: "Design intuitive interfaces and enhance user experience.",
+        status: "all"
+    },
 
+    {
+        id: 6,
+        company: "MegaCorp Solutions",
+        position: "JavaScript Developer",
+        location: "New York, NY",
+        type: "Full-time",
+        salary: "$130,000 - $170,000",
+        description: "Build enterprise applications using modern JavaScript frameworks.",
+        status: "all"
+    },
 
+    {
+        id: 7,
+        company: "StartupXYZ",
+        position: "Full Stack Engineer",
+        location: "Remote",
+        type: "Full-time",
+        salary: "$120,000 - $160,000",
+        description: "Work with Node.js and React to build scalable systems.",
+        status: "all"
+    },
 
-const allCardSection = document.getElementById('all-cards');
-console.log(allCardSection.children.length,TotalCount)
-const mainContainer = document.querySelector('body');
-const filterSection = document.getElementById('filter-section');
-
-
-
-
-
-
-
-
-// function calculateCounts() {
-//     total.textContent = allCardSection.children.length;
-//     interview.innerText = interviewList.length;
-//     rejected.innerText = rejectedList.length;
-
-// }
-// calculateCounts();
-function toggleStyle(buttonId) {
-    if (buttonId == 'interview-btn') {
-        TotalCount.innerText = interviewList.length
-    }
-    if (buttonId == 'rejected-btn') {
-        TotalCount.innerText = rejectedList.length
-    }
-    if (buttonId == 'all-btn') {
-        TotalCount.innerText = document.getElementById('all-cards').children.length
-    }
-
-
-    // remove active styles from all buttons
-    allFilterBtn.classList.remove('bg-blue-600', 'text-white');
-    interviewFilterBtn.classList.remove('bg-blue-600', 'text-white');
-    rejectedFilterBtn.classList.remove('bg-blue-600', 'text-white');
-
-    // add default styles to all buttons
-    allFilterBtn.classList.add('bg-white', 'text-gray-800');
-    interviewFilterBtn.classList.add('bg-white', 'text-gray-800');
-    rejectedFilterBtn.classList.add('bg-white', 'text-gray-800');
-    // console.log(buttonId);
-
-    // add active styles to the selected button
-
-    const selectedButton = document.getElementById(buttonId);
-
-    // console.log(selectedButton);
-
-    // remove default styles from the selected button and add active styles
-
-    selectedButton.classList.remove('bg-white', 'text-gray-800');
-    selectedButton.classList.add('bg-blue-600', 'text-white');
-
-    if (buttonId == 'interview-btn') {
-        allCardSection.classList.add('hidden')
-        filterSection.classList.remove('hidden')
-    } else if (buttonId == 'all-btn') {
-        allCardSection.classList.remove('hidden')
-        filterSection.classList.add('hidden')
-    }
-
-
-
-}
-// start of filter functionality
-mainContainer.addEventListener('click', function (event) {
-    console.log(event.target.classList.contains('i-btn'));
-    // console.log(event.target.parentNode.parentNode);
-
-    if (event.target.classList.contains('i-btn')) {
-        const parentNode = event.target.parentNode.parentNode;
-        const companyName = parentNode.querySelector('.companyName').innerText
-        const jobName = parentNode.querySelector('.jobName').innerText
-        const jobDescription = parentNode.querySelector('.jobDescription').innerText
-        const statusBtn = parentNode.querySelector('.statusBtn').innerText
-        const notes = parentNode.querySelector('.notes').innerText
-        //   console.log(companyName,jobName,jobDescription,statusBtn,notes);
-        parentNode.querySelector('.statusBtn').innerText = 'INTERVIEW'
-        const cardInfo = {
-            companyName,
-            jobName,
-            jobDescription,
-            statusBtn: 'INTERVIEW',
-            notes
-        }
-        // console.log(cardInfo)
-        const jobExist = interviewList.find(item => item.companyName == cardInfo.companyName)
-        parentNode.querySelector('.statusBtn').innerText = 'INTERVIEW'
-
-        if (!jobExist) {
-            interviewList.push(cardInfo)
-
-        }
-
-        //  calculateCounts();
-
-
-        renderInterview()
-        // console.log(interviewList)
-
+    {
+        id: 8,
+        company: "TechCorp Industries",
+        position: "Senior Frontend Developer",
+        location: "San Francisco, CA",
+        type: "Full-time",
+        salary: "$130,000 - $175,000",
+        description: "Develop advanced React and TypeScript applications.",
+        status: "all"
     }
 
+];
+
+var currentTab = "all";
+var container = document.getElementById("cardContainer");
+var noJobCard = document.getElementById("noJobCard");
 
 
 
 
+function renderJobs() {
 
-});
+    container.innerHTML = "";
 
-function renderInterview() {
-    filterSection.innerHTML = '';
-    for (let interview of interviewList) {
-        console.log(interview)
-        let div = document.createElement('div')
-        div.className = '  card bg-white p-4 rounded-lg flex justify-between'
-        div.innerHTML = `
-             <div>
+    var visibleCount = 0;
+    var interviewCount = 0;
+    var rejectedCount = 0;
+
+    for (var i = 0; i < jobs.length; i++) {
+
+        if (jobs[i].status === "interview") interviewCount++;
+        if (jobs[i].status === "rejected") rejectedCount++;
+
+        if (currentTab === "all" && jobs[i].status !== "all") continue;
+        if (currentTab === "interview" && jobs[i].status !== "interview") continue;
+        if (currentTab === "rejected" && jobs[i].status !== "rejected") continue;
+
+        visibleCount++;
+
+        var card = document.createElement("div");
+        card.className = "bg-white p-6 rounded shadow border transition duration-300 hover:border-red-500 relative";
+
+        card.innerHTML = `
+            <button onclick="deleteJob(${jobs[i].id})"
+                class="absolute top-3 right-3 text-gray-400 hover:text-red-600 text-lg">🗑</button>
+
+            <h3 class="font-bold text-lg text-blue-900">${jobs[i].company}</h3>
+            <p class="text-gray-600">${jobs[i].position}</p>
+
+            <p class="text-sm text-gray-500 mt-1">
+                ${jobs[i].location} • ${jobs[i].type} • ${jobs[i].salary}
+            </p>
+
+            <p class="mt-3 text-sm font-medium text-blue-950">
                 
-                <h1 class="companyName text-blue-950 font-bold text-2xl">${interview.companyName}</h1>
-                <p class=" jobName text-gray-500">${interview.jobName}</p>
-                <br>
-                <p class=" jobDescription text-gray-500">${interview.jobDescription}</p>
- <br>
-  <p class="statusBtn font-medium text-[14px] text-[#002C5C] rounded-1 bg-[#EEF4FF] py-[8px] px-[12px] rounded-[4px] w-fit uppercase">${interview.statusBtn}</p>
- <br>
- <br>
- <p class=" notes text-gray-600">Build cross-platform mobile applications using React Native. Work on products used by millions of users worldwide.</p>
- <br>
- <div class="flex gap-2">
-    <button class=" i-btn border border-green-500 rounded-lg py-2 px-0  text-green-500 w-30 hover:bg-green-100 ">INTERVIEW</button>
-    <button class=" r-btn border border-red-600 rounded-lg py-2 px-0  text-red-600 w-30 hover:bg-red-100">REJECTED</button>
- </div>
+                <span class=" w-50 px-4 py-2 border rounded bg-blue-300 ${getStatusColor(jobs[i].status)}">
+                    ${jobs[i].status === "all" ? "NOT APPLIED" : jobs[i].status}
+                </span>
+            </p>
 
+            <p class="mt-3 text-sm text-gray-700">${jobs[i].description}</p>
 
+            
+
+            <div class="mt-4 space-x-2">
+                <button onclick="setStatus(${jobs[i].id},'interview')"
+                    class="px-4 py-2 border rounded border-amber-400 hover:bg-green-100">
+                   INTERVIEW
+                </button>
+
+                <button onclick="setStatus(${jobs[i].id},'rejected')"
+                    class="px-4 py-2 border rounded border-red-600 text-red-600 text-amber-800 hover:bg-red-100">
+                   REJECTED
+                </button>
             </div>
-            <!-- main part 2 -->
-            <div>
-                <img src="./Trash.png" alt="">
+        `;
 
-            </div>
-         </div>
-       
-       `
-        filterSection.appendChild(div)
+        container.appendChild(card);
     }
 
+    document.getElementById("totalCount").innerText = jobs.length;
+    document.getElementById("interviewCount").innerText = interviewCount;
+    document.getElementById("rejectedCount").innerText = rejectedCount;
+    document.getElementById("jobCountText").innerText = visibleCount + " jobs";
+
+    if (visibleCount === 0) {
+        noJobCard.style.display = "block";
+    } else {
+        noJobCard.style.display = "none";
+    }
 }
 
 
 
 
+function setStatus(id, status) {
+
+    for (var i = 0; i < jobs.length; i++) {
+
+        if (jobs[i].id === id) {
+
+            if (jobs[i].status === status) {
+                jobs[i].status = "all";
+            } else {
+                jobs[i].status = status;
+            }
+        }
+    }
+
+    renderJobs();
+}
 
 
+
+function deleteJob(id) {
+
+    for (var i = 0; i < jobs.length; i++) {
+
+        if (jobs[i].id === id) {
+            jobs.splice(i, 1);
+            break;
+        }
+    }
+
+    renderJobs();
+}
+
+
+
+document.getElementById("allBtn").onclick = function () {
+    currentTab = "all";
+    setActive("allBtn");
+    renderJobs();
+};
+
+document.getElementById("interviewBtn").onclick = function () {
+    currentTab = "interview";
+    setActive("interviewBtn");
+    renderJobs();
+};
+
+document.getElementById("rejectedBtn").onclick = function () {
+    currentTab = "rejected";
+    setActive("rejectedBtn");
+    renderJobs();
+};
+
+function setActive(activeId) {
+
+    document.getElementById("allBtn").className =
+        "px-4 py-2 bg-white border rounded hover:bg-blue-100";
+
+    document.getElementById("interviewBtn").className =
+        "px-4 py-2 bg-white border rounded hover:bg-blue-100";
+
+    document.getElementById("rejectedBtn").className =
+        "px-4 py-2 bg-white border rounded hover:bg-blue-100";
+
+    document.getElementById(activeId).className =
+        "px-4 py-2 bg-blue-600 text-white rounded";
+}
+
+
+
+
+function getStatusColor(status) {
+
+    if (status === "interview") {
+        return "text-green-600";
+    }
+
+    if (status === "rejected") {
+        return "text-red-600";
+    }
+
+    return "text-gray-600";
+}
+
+
+
+renderJobs();
