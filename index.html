@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Job Tracker</title>
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+</head>
+
+<body class="bg-gray-200 ">
+    <header class="py-10 px-20">
+        <h1 class="text-blue-950 font-bold text-4xl ">Job Application Tracker</h1>
+        <div class="grid grid-cols-3 gap-4 mt-10 ">
+            <div class="bg-white gap-2 p-4 rounded-lg ">
+                <p class="text-blue-950" ">Total</p>
+                <p id=" total" class="font-bold text-blue-950">8</p>
+
+            </div>
+            <div class="bg-white gap-2 p-4 rounded-lg">
+                <p class="text-blue-950">Interview</p>
+                <p id="interview" class="text-yellow-600 font-bold">0</p>
+
+            </div>
+            <div class="bg-white gap-2 p-4 rounded-lg">
+                <p class="text-blue-950">Rejected</p>
+                <p id="rejected" class="font-bold text-yellow-600">0</p>
+
+            </div>
+        </div>
+
+    </header>
+    <hr class="my-1 border-gray-400 w-[90%] mx-auto">
+    <main class="py-10 px-20">
+        <div class=" flex justify-between items-center">
+            <h1 class="text-blue-950 font-bold text-2xl ">Available Jobs</h1>
+            <p> <span id="eight-count">8</span>jobs</p>
+
+
+        </div>
+        <br>
+        <div class="flex gap-4">
+            <button onclick="toggleStyle('all-btn')" id="all-btn"
+                class="bg-blue-600  text-white px-4 py-2 rounded-lg w-30 cursor-pointer">All</button>
+            <button onclick="toggleStyle('interview-btn')" id="interview-btn"
+                class="bg-white text-gray-800 px-4 py-2 w-30 rounded-lg cursor-pointer">Interview</button>
+            <button onclick="toggleStyle('rejected-btn')" id="rejected-btn"
+                class="bg-white text-gray-800 px-4 py-2 w-30 rounded-lg cursor-pointer">Rejected</button>
+        </div>
+
+    </main>
+    <!-- Filtered-section -->
+    <section id="filter-section" class="hidden">
+
+
+    </section>
+
+    <section id="all-cards" class="py-10 px-20 py-10 grid grid-cols gap-4">
+        <!-- card-1 -->
+        
+        <!-- card-1.1 -->
+        <div class="card bg-white p-4 rounded-lg flex justify-between ">
+            <!-- main part 1 -->
+            <div>
+
+                <h1 class="companyName text-blue-950 font-bold text-2xl">Mobile First Corp</h1>
+                <p class=" jobName text-gray-500">React Native Developer</p>
+                <br>
+                <p class=" jobDescription text-gray-500">Remote
+                    •
+                    Full-time
+                    •
+                    $130,000 - $175,000</p>
+                <br>
+                <button
+                    class=" statusBtn bg-blue-200 text-blue-950 font-bold w-30 rounded-lg px-1 py-2 hover:bg-green-100">NOT
+                    APPLIED</button>
+                <br>
+                <br>
+                <p class=" notes text-gray-600">Build cross-platform mobile applications using React Native. Work on
+                    products used by millions of users worldwide.</p>
+                <br>
+                <div class="flex gap-2">
+                    <button
+                        class=" i-btn border border-green-500 rounded-lg py-2 px-0  text-green-500 w-30 hover:bg-green-100 ">INTERVIEW</button>
+                    <button
+                        class=" r-btn border border-red-600 rounded-lg py-2 px-0  text-red-600 w-30 hover:bg-red-100">REJECTED</button>
+                </div>
+
+
+            </div>
+            <!-- main part 2 -->
+            <div>
+                <img src="./Trash.png" alt="">
+
+            </div>
+        </div>
+        <!-- card-2 -->
+        <div class="card bg-white p-4 rounded-lg flex justify-between ">
+            <!-- main part 1 -->
+            <div>
+
+                <h1 class="text-blue-950 font-bold text-2xl">Mobile First Corp</h1>
+                <p class="text-gray-500">React Native Developer</p>
+                <br>
+                <p class="text-gray-500">Remote
+                    •
+                    Full-time
+                    •
+                    $130,000 - $175,000</p>
+                <br>
+                <button class="bg-blue-200 text-blue-950 font-bold w-30 rounded-lg px-1 py-2">NOT APPLIED</button>
+                <br>
+                <br>
+                <p class="text-gray-600">Build cross-platform mobile applications using React Native. Work on products
+                    used by millions of users worldwide.</p>
+                <br>
+                <div class="flex gap-2">
+                    <button
+                        class="border border-green-500 rounded-lg py-2 px-0  text-green-500 w-30 ">INTERVIEW</button>
+                    <button class="border border-green-500 rounded-lg py-2 px-0  text-green-500 w-30 ">REJECTED</button>
+                </div>
+
+
+            </div>
+            <!-- main part 2 -->
+            <div>
+                <img src="./Trash.png" alt="">
+
+            </div>
+        </div>
+        <!-- card-3 -->
+        <div class="card bg-white p-4 rounded-lg flex justify-between ">
+            <!-- main part 1 -->
+            <div>
+
+                <h1 class="text-blue-950 font-bold text-2xl">Mobile First Corp</h1>
+                <p class="text-gray-500">React Native Developer</p>
+                <br>
+                <p class="text-gray-500">Remote
+                    •
+                    Full-time
+                    •
+                    $130,000 - $175,000</p>
+                <br>
+                <button class="bg-blue-200 text-blue-950 font-bold w-30 rounded-lg px-1 py-2">NOT APPLIED</button>
+                <br>
+                <br>
+                <p class="text-gray-600">Build cross-platform mobile applications using React Native. Work on products
+                    used by millions of users worldwide.</p>
+                <br>
+                <div class="flex gap-2">
+                    <button
+                        class="border border-green-500 rounded-lg py-2 px-0  text-green-500 w-30 ">INTERVIEW</button>
+                    <button class="border border-green-500 rounded-lg py-2 px-0  text-green-500 w-30 ">REJECTED</button>
+                </div>
+
+
+            </div>
+            <!-- main part 2 -->
+            <div>
+                <img src="./Trash.png" alt="">
+
+            </div>
+        </div>
+        <!-- card-4 -->
+        <div class="card bg-white p-4 rounded-lg flex justify-between ">
+            <!-- main part 1 -->
+            <div>
+
+                <h1 class="text-blue-950 font-bold text-2xl">Mobile First Corp</h1>
+                <p class="text-gray-500">React Native Developer</p>
+                <br>
+                <p class="text-gray-500">Remote
+                    •
+                    Full-time
+                    •
+                    $130,000 - $175,000</p>
+                <br>
+                <button class="bg-blue-200 text-blue-950 font-bold w-30 rounded-lg px-1 py-2">NOT APPLIED</button>
+                <br>
+                <br>
+                <p class="text-gray-600">Build cross-platform mobile applications using React Native. Work on products
+                    used by millions of users worldwide.</p>
+                <br>
+                <div class="flex gap-2">
+                    <button
+                        class="border border-green-500 rounded-lg py-2 px-0  text-green-500 w-30 ">INTERVIEW</button>
+                    <button class="border border-green-500 rounded-lg py-2 px-0  text-green-500 w-30 ">REJECTED</button>
+                </div>
+
+
+            </div>
+            <!-- main part 2 -->
+            <div>
+                <img src="./Trash.png" alt="">
+
+            </div>
+        </div>
+        <!-- card-5 -->
+        <div class="card bg-white p-4 rounded-lg flex justify-between ">
+            <!-- main part 1 -->
+            <div>
+
+                <h1 class="text-blue-950 font-bold text-2xl">Mobile First Corp</h1>
+                <p class="text-gray-500">React Native Developer</p>
+                <br>
+                <p class="text-gray-500">Remote
+                    •
+                    Full-time
+                    •
+                    $130,000 - $175,000</p>
+                <br>
+                <button class="bg-blue-200 text-blue-950 font-bold w-30 rounded-lg px-1 py-2">NOT APPLIED</button>
+                <br>
+                <br>
+                <p class="text-gray-600">Build cross-platform mobile applications using React Native. Work on products
+                    used by millions of users worldwide.</p>
+                <br>
+                <div class="flex gap-2">
+                    <button
+                        class="border border-green-500 rounded-lg py-2 px-0  text-green-500 w-30 ">INTERVIEW</button>
+                    <button class="border border-green-500 rounded-lg py-2 px-0  text-green-500 w-30 ">REJECTED</button>
+                </div>
+
+
+            </div>
+            <!-- main part 2 -->
+            <div>
+                <img src="./Trash.png" alt="">
+
+            </div>
+        </div>
+        <!-- card-6 -->
+        <div class="card bg-white p-4 rounded-lg flex justify-between ">
+            <!-- main part 1 -->
+            <div>
+
+                <h1 class="text-blue-950 font-bold text-2xl">Mobile First Corp</h1>
+                <p class="text-gray-500"> Native Developer</p>
+                <br>
+                <p class="text-gray-500">Remote
+                    •
+                    Full-time
+                    •
+                    $130,000 - $175,000</p>
+                <br>
+                <button class="bg-blue-200 text-blue-950 font-bold w-30 rounded-lg px-1 py-2">NOT APPLIED</button>
+                <br>
+                <br>
+                <p class="text-gray-600">Build cross-platform mobile applications using React Native. Work on products
+                    used by millions of users worldwide.</p>
+                <br>
+                <div class="flex gap-2">
+                    <button
+                        class="border border-green-500 rounded-lg py-2 px-0  text-green-500 w-30 ">INTERVIEW</button>
+                    <button class="border border-green-500 rounded-lg py-2 px-0  text-green-500 w-30 ">REJECTED</button>
+                </div>
+
+
+            </div>
+            <!-- main part 2 -->
+            <div>
+                <img src="./Trash.png" alt="">
+
+            </div>
+        </div>
+        <!-- card-7 -->
+        <div class="card bg-white p-4 rounded-lg flex justify-between ">
+            <!-- main part 1 -->
+            <div>
+
+                <h1 class="text-blue-950 font-bold text-2xl">Mobile First Corp</h1>
+                <p class="text-gray-500">React Native Developer</p>
+                <br>
+                <p class="text-gray-500">Remote
+                    •
+                    Full-time
+                    •
+                    $130,000 - $175,000</p>
+                <br>
+                <button class="bg-blue-200 text-blue-950 font-bold w-30 rounded-lg px-1 py-2">NOT APPLIED</button>
+                <br>
+                <br>
+                <p class="text-gray-600">Build cross-platform mobile applications using React Native. Work on products
+                    used by millions of users worldwide.</p>
+                <br>
+                <div class="flex gap-2">
+                    <button
+                        class="border border-green-500 rounded-lg py-2 px-0  text-green-500 w-30 ">INTERVIEW</button>
+                    <button class="border border-green-500 rounded-lg py-2 px-0  text-green-500 w-30 ">REJECTED</button>
+                </div>
+
+
+            </div>
+            <!-- main part 2 -->
+            <div>
+                <img src="./Trash.png" alt="">
+
+            </div>
+        </div>
+        <!-- card- 8-->
+        <div class="card bg-white p-4 rounded-lg flex justify-between ">
+            <!-- main part 1 -->
+            <div>
+
+                <h1 class="text-blue-950 font-bold text-2xl">Mobile First Corp</h1>
+                <p class="text-gray-500">React Native Developer</p>
+                <br>
+                <p class="text-gray-500">Remote
+                    •
+                    Full-time
+                    •
+                    $130,000 - $175,000</p>
+                <br>
+                <button class="bg-blue-200 text-blue-950 font-bold w-30 rounded-lg px-1 py-2">NOT APPLIED</button>
+                <br>
+                <br>
+                <p class="text-gray-600">Build cross-platform mobile applications using React Native. Work on products
+                    used by millions of users worldwide.</p>
+                <br>
+                <div class="flex gap-2">
+                    <button
+                        class="border border-green-500 rounded-lg py-2 px-0  text-green-500 w-30 ">INTERVIEW</button>
+                    <button class="border border-green-500 rounded-lg py-2 px-0  text-green-500 w-30 ">REJECTED</button>
+                </div>
+
+
+            </div>
+            <!-- main part 2 -->
+            <div>
+                <img src="./Trash.png" alt="">
+
+            </div>
+        </div>
+
+    </section>
+
+
+
+    <script src="./script.js"></script>
+
+</body>
+
+</html>
